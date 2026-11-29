@@ -349,16 +349,16 @@
     }
 
     .stage-box {
-      min-height: 340px;
+      min-height: 360px;
       border-radius: var(--radius-md);
       border: 1.5px solid rgba(247, 181, 56, 0.45);
       background:
         radial-gradient(circle at 50% 30%, rgba(247, 181, 56, 0.24) 0%, rgba(216, 87, 42, 0.14) 40%, rgba(71, 0, 13, 0.65) 72%, rgba(0, 48, 73, 0.94) 100%);
-      padding: 24px 20px 20px;
+      padding: 24px 18px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       position: relative;
       overflow: hidden;
       box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.6);
@@ -367,7 +367,7 @@
     .stage-center {
       margin: auto;
       text-align: center;
-      padding-top: 4px;
+      padding-top: 2px;
     }
 
     .stage-ring {
@@ -424,11 +424,14 @@
       display: block;
       font-family: 'Cinzel', serif;
       color: var(--cream-muted);
-      letter-spacing: 0.03em;
-      font-size: 0.78rem;
+      letter-spacing: 0.015em;
+      font-size: 0.72rem;
       font-weight: 700;
-      line-height: 1.55;
+      line-height: 1.4;
       text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     section {
@@ -443,6 +446,94 @@
       justify-content: space-between;
       gap: 16px;
       margin-bottom: 24px;
+    }
+
+    /* =====================================================================
+       FACE REVEAL MASKOT (KETERANGAN DI SISI KIRI, MASKOT DI SISI KANAN)
+       ===================================================================== */
+    .mascot-reveal-panel {
+      background:
+        radial-gradient(circle at 80% 35%, rgba(247, 181, 56, 0.22) 0%, transparent 52%),
+        linear-gradient(135deg, rgba(71, 0, 13, 0.95) 0%, rgba(120, 1, 22, 0.9) 55%, rgba(0, 48, 73, 0.96) 100%);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 36px 34px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.52), inset 0 0 36px rgba(247, 181, 56, 0.12);
+    }
+
+    .mascot-info-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .mascot-title {
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
+      line-height: 1.16;
+      background: linear-gradient(180deg, #FFF5D6 0%, var(--gold) 65%, var(--amber) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(0, 0, 0, 0.45));
+    }
+
+    .mascot-desc {
+      color: var(--cream-muted);
+      font-size: 0.95rem;
+      max-width: 50ch;
+    }
+
+    .mascot-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .mascot-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(71, 0, 13, 0.85);
+      border: 1px solid rgba(247, 181, 56, 0.45);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .mascot-frame-box {
+      position: relative;
+      min-height: 330px;
+      width: 100%;
+      aspect-ratio: 4 / 3.4;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(247, 181, 56, 0.55);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(247, 181, 56, 0.24) 0%, rgba(120, 1, 22, 0.85) 68%, rgba(0, 24, 38, 0.98) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.55), 0 14px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .mascot-frame-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+
+    .mascot-frame-box img:hover {
+      transform: scale(1.03);
     }
 
     /* =====================================================================
@@ -1101,14 +1192,16 @@
     }
 
     @media (max-width: 960px) {
-      .hero-stage {
+      .hero-stage,
+      .mascot-reveal-panel {
         grid-template-columns: 1fr;
-        padding: 36px 26px;
-        gap: 26px;
+        padding: 32px 24px;
+        gap: 24px;
       }
 
       .hero p,
-      .hero-actions {
+      .hero-actions,
+      .mascot-desc {
         max-width: 100%;
       }
 
@@ -1248,7 +1341,7 @@
       }
 
       .ticket-badge {
-        padding: 9px 11px;
+        padding: 9px 10px;
       }
 
       .ticket-time {
@@ -1264,12 +1357,27 @@
       }
 
       .ticket-tagline {
-        font-size: 0.7rem;
-        line-height: 1.5;
+        font-size: 0.63rem;
+        line-height: 1.4;
       }
 
       section {
         padding: 24px 0;
+      }
+
+      .mascot-reveal-panel {
+        padding: 20px 14px;
+        border-radius: 18px;
+        gap: 18px;
+      }
+
+      .mascot-desc {
+        font-size: 0.86rem;
+      }
+
+      .mascot-frame-box {
+        min-height: 230px;
+        padding: 12px;
       }
 
       .media-panel,
@@ -1414,7 +1522,7 @@
   </style>
 </head>
 <body>
-    <div class="spotlight-wrap" aria-hidden="true">
+  <div class="spotlight-wrap" aria-hidden="true">
     <div class="spotlight-beam beam-left"></div>
     <div class="spotlight-beam beam-right"></div>
   </div>
@@ -1429,18 +1537,22 @@
       </a>
       <ul class="nav-links">
         <li><a href="#about">Beranda</a></li>
-        <li><a href="#team">Meet Our Team</a></li>
+        <li><a href="#mascot">Maskot</a></li>
+        <li><a href="#team">Tim Panitia</a></li>
         <li><a href="#competitions">Tentang</a></li>
+        <li><a href="#register">Dapatkan Tiket</a></li>
       </ul>
       <div class="nav-right">
-        <a href="#register" class="btn btn-primary">Dapatkan Tiket ISCO ↗</a>
+        <a href="#register" class="btn btn-primary">Daftar Sekarang ↗</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-label="Buka menu navigasi" aria-expanded="false">☰</button>
       </div>
     </nav>
     <div class="mobile-menu" id="mobileMenu">
       <a href="#about">Beranda</a>
-      <a href="#team">Meet Our Team</a>
+      <a href="#mascot">Maskot</a>
+      <a href="#team">Tim Panitia</a>
       <a href="#competitions">Tentang</a>
+      <a href="#register">Dapatkan Tiket</a>
     </div>
   </header>
 
@@ -1488,11 +1600,34 @@
       </div>
     </section>
 
+    <section id="mascot">
+      <div class="mascot-reveal-panel">
+        <div class="mascot-info-col">
+          <div class="eyebrow" style="margin-bottom: 0;">★ Face Reveal Maskot ISCO SMANSI 2027 ★</div>
+          <h2 class="font-show mascot-title">Sang Ikon Panggung<br>ISCO SMANSI 2027</h2>
+          <p class="mascot-desc">
+            Akhirnya tirai dibuka! Kenali wajah resmi maskot ISCO SMANSI 2027 yang membawa semangat petualangan akademik, keberanian melangkah ke jenjang perguruan tinggi, serta kebanggaan keluarga besar SMAN 1 Sidayu.
+          </p>
+          <div class="mascot-highlights">
+            <span class="mascot-chip">✦ Resmi Terungkap</span>
+            <span class="mascot-chip">✦ Ikon Campus Expo</span>
+            <span class="mascot-chip">✦ Spirit SMANSI</span>
+          </div>
+        </div>
+
+        <div class="mascot-frame-box" data-mascot-img="" data-mascot-label="Face Reveal Maskot ISCO SMANSI 2027">
+          <span class="layout-placeholder">Frame Maskot (isi nama gambar pada atribut data-mascot-img)</span>
+        </div>
+      </div>
+    </section>
+
     <section id="team">
       <div class="minds-card-shell">
         <div class="minds-header">
           <div class="minds-tag">
             <span>ISCO 2027</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>MEET OUR TEAM</span>
           </div>
           <h2 class="font-show minds-heading">Meet the ISCO’s Minds</h2>
         </div>
@@ -1621,7 +1756,7 @@
         <p style="color: var(--cream-muted); margin-bottom: 24px; max-width: 54ch; margin-inline: auto;">
           Ambil tiket partisipasimu sekarang dan jadilah bagian dari pertunjukan terbesar ISCO SMANSI 2027!
         </p>
-        <a href="#" class="btn btn-primary">Klaim Tiket &amp; Daftar Lomba ↗</a>
+        <a href="https://forms.gle/dfKQqHHpPJ7HpAWp7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Klaim Tiket &amp; Daftar Lomba ↗</a>
       </div>
     </section>
   </main>
@@ -1650,7 +1785,7 @@
       {
         name: "Ketua IKA",
         role: "(Ketua IKA SMAN 1 Sidayu)",
-        photo: "juknis parade.png",
+        photo: "",
         ig: "#",
         x: "#",
         wa: "#"
@@ -1926,9 +2061,9 @@
       });
     });
 
-    document.querySelectorAll('.layout-frame, .info-frame-box').forEach((frame) => {
-      const imgSrc = (frame.dataset.layoutImg || frame.dataset.frameImg || '').trim();
-      const label = (frame.dataset.layoutLabel || frame.dataset.frameLabel || 'Pratinjau Frame').trim();
+    document.querySelectorAll('.layout-frame, .info-frame-box, .mascot-frame-box').forEach((frame) => {
+      const imgSrc = (frame.dataset.layoutImg || frame.dataset.frameImg || frame.dataset.mascotImg || '').trim();
+      const label = (frame.dataset.layoutLabel || frame.dataset.frameLabel || frame.dataset.mascotLabel || 'Pratinjau Frame').trim();
       if (!imgSrc) return;
 
       frame.textContent = '';
