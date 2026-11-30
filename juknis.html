@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juknis dan Rundown ISCO SMANSI 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #F7B538;
+      --amber: #DB7C26;
+      --maroon: #47000D;
+      --cream: #FFF8EB;
+      --cream-muted: #F3DEC0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.28) 24%, rgba(71, 0, 13, 0.86) 62%, #003049),
+        repeating-linear-gradient(90deg, #780116 0 48px, #47000D 48px 96px);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 360px;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent);
+      backdrop-filter: blur(12px);
+    }
+
+    .container {
+      width: min(100% - 32px, 1120px);
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 5;
+      padding-top: 14px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border: 1px solid rgba(247, 181, 56, 0.6);
+      border-radius: 999px;
+      background: rgba(25, 4, 12, 0.88);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .back-link {
+      color: var(--cream-muted);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: var(--gold);
+      transform: translateX(-3px);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      padding: 56px 0 72px;
+    }
+
+    .page-heading {
+      margin: 0 auto 34px;
+      max-width: 720px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 14px;
+      border: 1px solid rgba(247, 181, 56, 0.45);
+      border-radius: 999px;
+      background: rgba(71, 0, 13, 0.78);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2 {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+    }
+
+    .page-heading p {
+      margin-top: 12px;
+      color: var(--cream-muted);
+    }
+
+    .juknis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .juknis-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid rgba(247, 181, 56, 0.58);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 0, rgba(247, 181, 56, 0.16), transparent 52%),
+        linear-gradient(145deg, rgba(120, 1, 22, 0.95), rgba(0, 48, 73, 0.96));
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.38), inset 0 0 24px rgba(0, 0, 0, 0.24);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      animation: card-enter 0.45s ease both;
+    }
+
+    .juknis-card:nth-child(2) {
+      animation-delay: 80ms;
+    }
+
+    .juknis-card:nth-child(3) {
+      animation-delay: 160ms;
+    }
+
+    .juknis-card:nth-child(4) {
+      animation-delay: 240ms;
+    }
+
+    .juknis-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+      box-shadow: 0 24px 44px rgba(0, 0, 0, 0.5), 0 0 24px rgba(247, 181, 56, 0.12);
+    }
+
+    @keyframes card-enter {
+      from {
+        opacity: 0;
+        translate: 0 16px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .juknis-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid rgba(247, 181, 56, 0.45);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .juknis-card h2 {
+      font-size: 1.1rem;
+    }
+
+    .juknis-card p {
+      flex: 1;
+      color: var(--cream-muted);
+      font-size: 0.9rem;
+    }
+
+    .docx-link-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px dashed rgba(247, 181, 56, 0.55);
+      border-radius: 999px;
+      color: var(--cream-muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    a.docx-link-slot {
+      border-style: solid;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--maroon);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    a.docx-link-slot:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(247, 181, 56, 0.28);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 0 0 32px;
+      color: var(--cream-muted);
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .music-control {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+      padding: 9px 14px 9px 9px;
+      border: 1px solid rgba(247, 181, 56, 0.55);
+      border-radius: 999px;
+      background: rgba(8, 12, 24, 0.88);
+      color: var(--cream-muted);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+    }
+
+    .music-toggle {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--maroon);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .music-status {
+      max-width: 190px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+    }
+
+    @media (max-width: 800px) {
+      .juknis-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        top: 8px;
+        padding-top: 8px;
+      }
+
+      .nav {
+        padding: 10px 14px;
+      }
+
+      .music-control {
+        right: 12px;
+        bottom: 12px;
+      }
+
+      main {
+        padding-top: 40px;
+      }
+
+      .juknis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav class="nav" aria-label="Navigasi juknis">
+      <a class="brand" href="index.html">ISCO SMANSI 2027</a>
+      <a class="back-link" href="index.html">← Kembali ke beranda</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <span class="eyebrow">Panduan Kegiatan</span>
+      <h1>Juknis dan Rundown ISCO SMANSI 2027</h1>
+      <p>Panduan teknis dan susunan acara ISCO SMANSI 2027.</p>
+    </div>
+
+    <section class="juknis-grid" aria-label="Daftar dokumen juknis">
+      <article class="juknis-card">
+        <img class="juknis-image" src="Rundown.png" alt="Sampul rundown ISCO SMANSI 2027">
+        <h2>Rundown ISCO</h2>
+        <p>Urutan kegiatan, waktu pelaksanaan, durasi, dan penanggung jawab acara.</p>
+        <span class="docx-link-slot" data-docx-title="Rundown ISCO" data-docx-url="https://docs.google.com/document/d/1XBu9xVO1oZJJPuFYfgebGYl9R8Xmp3IRxTZvfgO0MUU/edit?usp=drivesdk">Tempel URL DOCX Rundown</span>
+      </article>
+
+      <article class="juknis-card">
+        <img class="juknis-image" src="juknis parade.png" alt="Sampul petunjuk teknis parade ISCO SMANSI 2027">
+        <h2>Juknis Parade</h2>
+        <p>Ketentuan, mekanisme, tata cara, dan aturan pelaksanaan parade ISCO SMANSI 2027.</p>
+        <span class="docx-link-slot" data-docx-title="Juknis Parade" data-docx-url="https://docs.google.com/document/d/1xXVPqgOaWh3vxIN5ohR4Q3ghsq9xvynA6Par1KvWBMY/edit?tab=t.0">Tempel URL DOCX Juknis Parade</span>
+      </article>
+
+      <article class="juknis-card">
+        <img class="juknis-image" src="juknis booth.png" alt="Sampul petunjuk teknis booth display ISCO SMANSI 2027">
+        <h2>Juknis Booth Display</h2>
+        <p>Ketentuan dan standar penataan serta pengelolaan booth display kampus.</p>
+        <span class="docx-link-slot" data-docx-title="Juknis Booth Display" data-docx-url="https://docs.google.com/document/d/1A6gau8uqBCUsybGlY-hNlPGVIqHyXVF4wsRp4uDMA08/edit?tab=t.0">Tempel URL DOCX Juknis Booth Display</span>
+      </article>
+
+      <article class="juknis-card">
+        <img class="juknis-image" src="rumpun prodi.png" alt="Sampul petunjuk sosialisasi program studi ISCO SMANSI 2027">
+        <h2>Juknis Sosialisasi Prodi</h2>
+        <p>Panduan pelaksanaan sosialisasi program studi agar kegiatan berjalan terarah dan terkoordinasi.</p>
+        <span class="docx-link-slot" data-docx-title="Juknis Sosialisasi Prodi" data-docx-url="https://docs.google.com/document/d/1r77bEo9wpncs3YtgGVN5g4eTnZl79oay9txc5NzgD9E/edit?usp=drivesdk">Tempel URL DOCX Juknis Sosialisasi Prodi</span>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container">© 2026 Mohammad Khoirur Rosyidin - Universitas Airlangga</footer>
+  <div class="music-control" data-audio-src="SEKIAN TERIMA KASIH -  LEALONA&amp;THE JEBLOGS _ LIRIK LAGU.mp3">
+    <button type="button" class="music-toggle" id="musicToggle" aria-label="Putar backsound">♫</button>
+    <span class="music-status" id="musicStatus" aria-live="polite">Putar Audio Backsound.</span>
+    <audio id="backgroundAudio" loop preload="none"></audio>
+  </div>
+
+  <script>
+    document.querySelectorAll('.docx-link-slot[data-docx-url]').forEach((placeholder) => {
+      const url = placeholder.dataset.docxUrl.trim();
+      if (!url) return;
+
+      const link = document.createElement('a');
+      link.className = placeholder.className;
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = `Buka ${placeholder.dataset.docxTitle} ↗`;
+      placeholder.replaceWith(link);
+    });
+  </script>
+  <script src="backsound.js"></script>
+</body>
+</html>

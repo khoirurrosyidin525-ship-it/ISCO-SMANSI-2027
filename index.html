@@ -26,8 +26,9 @@
       --bg-image: none;
       --bg-overlay: linear-gradient(
         180deg,
-        rgba(71, 0, 13, 0.78) 0%,
-        rgba(71, 0, 13, 0.68) 50%,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.28) 22%,
+        rgba(71, 0, 13, 0.68) 54%,
         rgba(0, 48, 73, 0.82) 100%
       );
       --bg-fallback:
@@ -54,6 +55,8 @@
     }
 
     body {
+      position: relative;
+      isolation: isolate;
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--maroon-dark);
       background-image: var(--bg-overlay), var(--bg-image), var(--bg-fallback);
@@ -64,6 +67,17 @@
       color: var(--cream);
       line-height: 1.6;
       overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 360px;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0));
+      backdrop-filter: blur(12px);
     }
 
     .font-show {
@@ -100,8 +114,25 @@
       background: radial-gradient(ellipse at top, rgba(247, 181, 56, 0.16), transparent 72%);
       filter: blur(8px);
     }
-    .beam-left { left: -60px; transform: rotate(-22deg); }
-    .beam-right { right: -60px; transform: rotate(22deg); }
+    .beam-left {
+      left: -60px;
+      transform: rotate(-22deg);
+      animation: spotlight-sway-left 12s ease-in-out infinite alternate;
+    }
+
+    .beam-right {
+      right: -60px;
+      transform: rotate(22deg);
+      animation: spotlight-sway-right 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes spotlight-sway-left {
+      to { transform: rotate(-16deg) translateX(28px); }
+    }
+
+    @keyframes spotlight-sway-right {
+      to { transform: rotate(16deg) translateX(-28px); }
+    }
 
     /* Navbar */
     header {
@@ -245,6 +276,10 @@
 
     .btn:hover {
       transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.97);
     }
 
     .btn-primary {
@@ -603,6 +638,19 @@
       cursor: pointer;
       user-select: none;
       transition: transform 0.25s ease, opacity 0.25s ease;
+      animation: mind-card-slide-in 0.42s cubic-bezier(0.2, 0.7, 0.25, 1) both;
+      animation-delay: calc(var(--slide-index, 0) * 35ms);
+    }
+
+    @keyframes mind-card-slide-in {
+      from {
+        opacity: 0;
+        translate: calc(var(--slide-direction, 1) * 22px) 0;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
     }
 
     .mind-portrait {
@@ -634,7 +682,8 @@
     }
 
     .mind-slot.is-center .mind-portrait {
-      aspect-ratio: 4 / 5.1;
+      width: min(100%, 220px);
+      aspect-ratio: 4 / 4.8;
       border-radius: 26px;
       border: 2px solid var(--gold);
       background: radial-gradient(circle at 50% 20%, rgba(247, 181, 56, 0.24) 0%, rgba(120, 1, 22, 0.9) 55%, rgba(0, 48, 73, 0.96) 100%);
@@ -645,16 +694,20 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top center;
+      object-position: center 32%;
       display: block;
-    }
-
-    .mind-slot:not(.is-center) .mind-photo {
-      filter: sepia(22%) contrast(0.96) brightness(0.88);
+      filter: none;
+      transform: scale(1.08);
+      transition: transform 0.3s ease;
     }
 
     .mind-slot.is-center .mind-photo {
       filter: none;
+      transform: scale(1.1);
+    }
+
+    .mind-slot:hover .mind-photo {
+      transform: scale(1.14);
     }
 
     .mind-placeholder {
@@ -823,6 +876,13 @@
       flex-direction: column;
       gap: 14px;
       box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .video-slot:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), 0 18px 34px rgba(0, 0, 0, 0.42);
     }
 
     .video-heading {
@@ -951,6 +1011,13 @@
       flex-direction: column;
       gap: 14px;
       box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .info-frame-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), 0 18px 34px rgba(0, 0, 0, 0.42);
     }
 
     .info-frame-title {
@@ -1045,6 +1112,13 @@
       flex-direction: column;
       gap: 14px;
       box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), 0 12px 28px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .layout-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.5), 0 18px 34px rgba(0, 0, 0, 0.42);
     }
 
     .layout-card-title {
@@ -1083,6 +1157,338 @@
 
     .layout-frame img:hover {
       transform: scale(1.02);
+    }
+
+    .social-panel {
+      margin-top: 40px;
+    }
+
+    .social-account-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .social-account-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      border: 1.5px solid rgba(247, 181, 56, 0.55);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(247, 181, 56, 0.16), transparent 58%),
+        linear-gradient(145deg, rgba(120, 1, 22, 0.92), rgba(0, 48, 73, 0.96));
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.28), 0 12px 26px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .social-account-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.28), 0 18px 34px rgba(0, 0, 0, 0.42), 0 0 22px rgba(247, 181, 56, 0.14);
+    }
+
+    .social-account-title {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .social-link-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .social-link-placeholder {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid rgba(247, 181, 56, 0.38);
+      border-radius: var(--radius-pill);
+      color: var(--cream-muted);
+      background: rgba(8, 12, 24, 0.48);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-link-placeholder::before {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .social-link-placeholder[data-social-platform="Instagram"]::before {
+      content: "◎";
+    }
+
+    .social-link-placeholder[data-social-platform="TikTok"]::before {
+      content: "♪";
+    }
+
+    .social-link-placeholder[data-social-platform="YouTube"]::before {
+      content: "▶";
+    }
+
+    a.social-link-placeholder:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(71, 0, 13, 0.86);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+    }
+
+    a.social-link-placeholder:focus-visible,
+    .music-toggle:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 3px;
+    }
+
+    .map-frame {
+      position: relative;
+      min-height: 360px;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(247, 181, 56, 0.5);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(247, 181, 56, 0.16) 0%, rgba(71, 0, 13, 0.88) 72%, rgba(0, 24, 38, 0.98) 100%);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .map-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .map-open-link {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 9px 16px;
+      border: 1px solid rgba(247, 181, 56, 0.8);
+      border-radius: var(--radius-pill);
+      background: rgba(8, 12, 24, 0.9);
+      color: var(--cream);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .map-open-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .map-unavailable {
+      max-width: 460px;
+      padding: 20px;
+      color: var(--cream);
+      font-size: 0.92rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .juknis-index-card {
+      align-items: center;
+      text-align: center;
+    }
+
+    .juknis-index-card .btn,
+    .layout-index-card .btn {
+      min-width: min(250px, 100%);
+      justify-content: center;
+    }
+
+    .juknis-index-card .info-frame-desc {
+      margin: 0;
+    }
+
+    .layout-index-card {
+      text-align: center;
+    }
+
+    .layout-index-card .layout-panel-sub {
+      margin-bottom: 18px;
+    }
+
+    .sponsor-groups {
+      display: grid;
+      gap: 28px;
+    }
+
+    .sponsor-group {
+      padding: 22px;
+      border: 1px solid rgba(247, 181, 56, 0.42);
+      border-radius: var(--radius-md);
+      background: rgba(0, 18, 30, 0.38);
+    }
+
+    .sponsor-group-title {
+      margin-bottom: 16px;
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      text-align: center;
+    }
+
+    .sponsor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .sponsor-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      border: 1px solid rgba(247, 181, 56, 0.32);
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(120, 1, 22, 0.68), rgba(0, 48, 73, 0.72));
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .sponsor-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .sponsor-logo-frame {
+      width: 100%;
+      min-height: 96px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(255, 248, 235, 0.94);
+      color: var(--maroon-dark);
+      text-align: center;
+    }
+
+    .sponsor-logo-frame img {
+      max-width: 100%;
+      max-height: 84px;
+      object-fit: contain;
+    }
+
+    .sponsor-logo-placeholder {
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .sponsor-name {
+      color: var(--cream-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    body.has-reveal [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px) scale(0.99);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.7, 0.25, 1);
+    }
+
+    body.has-reveal [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .music-control {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+      padding: 9px 14px 9px 9px;
+      border: 1px solid rgba(247, 181, 56, 0.55);
+      border-radius: var(--radius-pill);
+      background: rgba(8, 12, 24, 0.88);
+      color: var(--cream-muted);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+    }
+
+    .music-toggle {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--maroon-dark);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .music-toggle:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 18px rgba(247, 181, 56, 0.45);
+    }
+
+    .music-status {
+      max-width: 190px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .mind-slot {
+        animation: none;
+        transition: none;
+      }
+
+      .beam-left,
+      .beam-right {
+        animation: none;
+      }
+
+      body.has-reveal [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
     }
 
     .layout-placeholder {
@@ -1192,6 +1598,14 @@
     }
 
     @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
       .hero-stage,
       .mascot-reveal-panel {
         grid-template-columns: 1fr;
@@ -1232,6 +1646,14 @@
 
       .layout-grid {
         grid-template-columns: minmax(0, 1fr);
+      }
+
+      .social-account-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .sponsor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -1463,6 +1885,40 @@
         padding: 10px;
       }
 
+      .map-frame {
+        min-height: 240px;
+        padding: 12px;
+      }
+
+      .social-panel {
+        margin-top: 24px;
+      }
+
+      .social-account-card {
+        padding: 16px 12px;
+      }
+
+      .sponsor-group {
+        padding: 14px 10px;
+      }
+
+      .sponsor-card {
+        padding: 10px;
+      }
+
+      .sponsor-logo-frame {
+        min-height: 76px;
+      }
+
+      .sponsor-logo-frame img {
+        max-height: 64px;
+      }
+
+      .music-control {
+        right: 12px;
+        bottom: 12px;
+      }
+
       .video-showcase {
         grid-template-columns: minmax(0, 1fr);
         gap: 14px;
@@ -1540,6 +1996,8 @@
         <li><a href="#mascot">Maskot</a></li>
         <li><a href="#team">Meet Our Team</a></li>
         <li><a href="#competitions">Tentang</a></li>
+        <li><a href="juknis.html">Juknis</a></li>
+        <li><a href="layout.html">Layout</a></li>
 
       </ul>
       <div class="nav-right">
@@ -1552,6 +2010,8 @@
       <a href="#mascot">Maskot</a>
       <a href="#team">Meet Our Team</a>
       <a href="#competitions">Tentang</a>
+      <a href="juknis.html">Juknis</a>
+      <a href="layout.html">Layout</a>
     </div>
   </header>
 
@@ -1680,68 +2140,57 @@
       </div>
 
       <div class="info-stack">
-        <article class="info-frame-card">
-          <div class="info-frame-title">RUNDOWN ISCO SMANSI 2027</div>
+        <article class="info-frame-card juknis-index-card">
+          <div class="info-frame-title">PANDUAN TEKNIS &amp; RUNDOWN ISCO SMANSI 2027</div>
           <p class="info-frame-desc">
-            Susunan kegiatan yang memuat urutan acara, waktu pelaksanaan, durasi, serta penanggung jawab sebagai panduan agar kegiatan berjalan lancar dan terorganisasi.
+            Info Selengkapnya Juknis dan rundown ISCO SMANSI 2027.
           </p>
-          <div class="info-frame-box" data-frame-img="Rundown.png" data-frame-label="Rundown ISCO SMANSI 2027">
-            <span class="layout-placeholder">Area Frame Rundown ISCO SMANSI 2027 (isi atribut data-frame-img atau konten di sini)</span>
-          </div>
-        </article>
-
-        <article class="info-frame-card">
-          <div class="info-frame-title">JUKNIS PARADE ISCO SMANSI 2027</div>
-          <p class="info-frame-desc">
-            Panduan teknis yang berisi ketentuan, mekanisme, tata cara, serta aturan pelaksanaan parade agar kegiatan berjalan tertib, terarah, dan sesuai dengan konsep yang telah ditetapkan oleh panitia.
-          </p>
-          <div class="info-frame-box" data-frame-img="juknis parade.png" data-frame-label="Juknis Parade ISCO SMANSI 2027">
-            <span class="layout-placeholder">Area Frame Juknis Parade ISCO SMANSI 2027 (isi atribut data-frame-img atau konten di sini)</span>
-          </div>
-        </article>
-
-        <article class="info-frame-card">
-          <div class="info-frame-title">JUKNIS BOOTH DISPLAY ISCO SMANSI 2027</div>
-          <p class="info-frame-desc">
-            Panduan teknis yang memuat ketentuan, tata cara, standar penataan, serta mekanisme pengelolaan booth/display sebagai pedoman peserta dalam menampilkan produk, informasi, maupun identitas masing-masing secara menarik, informatif, dan terorganisasi.
-          </p>
-          <div class="info-frame-box" data-frame-img="juknis booth.png" data-frame-label="Juknis Booth Display ISCO SMANSI 2027">
-            <span class="layout-placeholder">Area Frame Juknis Booth Display ISCO SMANSI 2027 (isi atribut data-frame-img atau konten di sini)</span>
-          </div>
-        </article>
-
-        <article class="info-frame-card">
-          <div class="info-frame-title">JUKNIS SOSIALISASI PRODI ISCO SMANSI 2027</div>
-          <p class="info-frame-desc">
-            Pedoman sosialisasi prodi ISCO agar kegiatan berjalan tertib, terarah, dan terkoordinasi.
-          </p>
-          <div class="info-frame-box" data-frame-img="rumpun prodi.png" data-frame-label="Juknis Sosialisasi ProdiISCO SMANSI 2027">
-            <span class="layout-placeholder">Area Frame Rumpun Prodi ISCO SMANSI 2027 (isi atribut data-frame-img atau konten di sini)</span>
-          </div>
+          <a class="btn btn-primary" href="juknis.html">Buka Halaman Juknis ↗</a>
         </article>
       </div>
     </section>
 
     <section id="layouts">
+      <div class="layout-panel layout-index-card">
+        <div class="layout-panel-head">
+          <div class="layout-panel-title">LAYOUT EVENT</div>
+          <div class="layout-panel-sub">Denah display booth dan layout kelas ISCO SMANSI 2027.</div>
+        </div>
+        <a class="btn btn-primary" href="layout.html">Buka Halaman Layout ↗</a>
+      </div>
+    </section>
+
+    <section id="location">
       <div class="layout-panel">
         <div class="layout-panel-head">
-          <div class="layout-panel-title">LAYOUT</div>
-          <div class="layout-panel-sub">Denah penempatan booth dan ruang kelas ISCO SMANSI 2027 (klik gambar untuk memperbesar)</div>
+          <div class="layout-panel-title">LOKASI EVENT</div>
+          <div class="layout-panel-sub">Peta lokasi penyelenggaraan ISCO SMANSI 2027</div>
         </div>
 
-        <div class="layout-grid">
-          <div class="layout-card">
-            <div class="layout-card-title">LAYOUT DISPLAY BOOTH</div>
-            <div class="layout-frame" data-layout-img="layout aula.png" data-layout-label="Layout Aula ISCO SMANSI 2027">
-              <span class="layout-placeholder">Isi nama gambar pada atribut data-layout-img (Layout Aula)</span>
-            </div>
-          </div>
+        <div class="map-frame" data-map-embed-url="https://maps.google.com/maps?q=-6.9993426%2C112.5641769&amp;z=17&amp;output=embed" data-map-link="https://maps.app.goo.gl/gmL8jc18fGfHcGXy5">
+          <span class="layout-placeholder">Tempel URL Google Maps (share atau embed) pada atribut data-map-embed-url di index.html.</span>
+        </div>
+      </div>
+    </section>
 
-          <div class="layout-card">
-            <div class="layout-card-title">LAYOUT KELAS</div>
-            <div class="layout-frame" data-layout-img="Layout Kelas.png" data-layout-label="Layout Kelas ISCO SMANSI 2027">
-              <span class="layout-placeholder">Isi nama gambar pada atribut data-layout-img (Layout Kelas)</span>
-            </div>
+    <section id="documentation">
+      <div class="minds-card-shell">
+        <div class="minds-header">
+          <div class="minds-tag">
+            <span>ISCO SMANSI 2027</span>
+          </div>
+          <h2 class="font-show minds-heading">Dokumentasi ISCO</h2>
+        </div>
+
+        <div class="minds-carousel documentation-carousel" id="documentationCarousel" aria-live="polite"></div>
+
+        <div class="minds-footer">
+          <div class="minds-track" aria-hidden="true">
+            <div class="minds-track-fill" id="documentationTrackFill"></div>
+          </div>
+          <div class="minds-controls">
+            <button type="button" class="minds-nav-btn" id="documentationPrev" aria-label="Dokumentasi sebelumnya">‹</button>
+            <button type="button" class="minds-nav-btn" id="documentationNext" aria-label="Dokumentasi berikutnya">›</button>
           </div>
         </div>
       </div>
@@ -1751,9 +2200,90 @@
       <div class="finale-box">
         <blockquote class="font-show">“Every Dream Deserves A Spotlight.”</blockquote>
         <p style="color: var(--cream-muted); margin-bottom: 24px; max-width: 54ch; margin-inline: auto;">
-          Ambil tiket partisipasimu sekarang dan jadilah bagian dari pertunjukan terbesar ISCO SMANSI 2027!
+          Ambil tiket partisipasimu sekarang dan jadilah bagian dari ISCO SMANSI 2027!
         </p>
-        <a href="https://forms.gle/dfKQqHHpPJ7HpAWp7" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Klaim Tiket &amp; Daftar Lomba ↗</a>
+        <a href="https://tiketing-isco-smansi-2027.firebaseapp.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Klaim Tiketmu Sekarang ↗</a>
+      </div>
+    </section>
+
+    <section id="sponsors">
+      <div class="minds-card-shell sponsor-panel">
+        <div class="minds-header">
+          <div class="minds-tag"><span>Terima Kasih</span></div>
+          <h2 class="font-show minds-heading">Sponsor &amp; Partnership</h2>
+        </div>
+
+        <div class="sponsor-groups">
+          <div class="sponsor-group" data-reveal>
+            <h3 class="sponsor-group-title">Official Sponsors</h3>
+            <div class="sponsor-grid">
+              <article class="sponsor-card">
+                <div class="sponsor-logo-frame" data-sponsor-logo="sponsor 1.jpeg" data-sponsor-label="Sponsor 01"><span class="sponsor-logo-placeholder">Masukkan logo sponsor</span></div>
+                <div class="sponsor-name">Sponsor 01</div>
+              </article>
+              <article class="sponsor-card">
+                <div class="sponsor-logo-frame" data-sponsor-logo="sponsor 1.jpeg" data-sponsor-label="Sponsor 02"><span class="sponsor-logo-placeholder">Masukkan logo sponsor</span></div>
+                <div class="sponsor-name">Sponsor 02</div>
+              </article>
+              <article class="sponsor-card">
+                <div class="sponsor-logo-frame" data-sponsor-logo="sponsor 1.jpeg" data-sponsor-label="Sponsor 03"><span class="sponsor-logo-placeholder">Masukkan logo sponsor</span></div>
+                <div class="sponsor-name">Sponsor 03</div>
+              </article>
+              <article class="sponsor-card">
+                <div class="sponsor-logo-frame" data-sponsor-logo="sponsor 1.jpeg" data-sponsor-label="Sponsor 04"><span class="sponsor-logo-placeholder">Masukkan logo sponsor</span></div>
+                <div class="sponsor-name">Sponsor 04</div>
+              </article>
+            </div>
+          </div>
+
+          <div class="sponsor-group" data-reveal>
+            <h3 class="sponsor-group-title">Official Partners</h3>
+            <div class="sponsor-grid">
+              <article class="sponsor-card">
+                <div class="sponsor-logo-frame" data-sponsor-logo="sponsor 1.jpeg" data-sponsor-label="Partner 01"><span class="sponsor-logo-placeholder">Masukkan logo partner</span></div>
+                <div class="sponsor-name">Partner 01</div>
+              </article>
+              <article class="sponsor-card">
+                <div class="sponsor-logo-frame" data-sponsor-logo="sponsor 1.jpeg" data-sponsor-label="Partner 02"><span class="sponsor-logo-placeholder">Masukkan logo partner</span></div>
+                <div class="sponsor-name">Partner 02</div>
+              </article>
+              <article class="sponsor-card">
+                <div class="sponsor-logo-frame" data-sponsor-logo="sponsor 1.jpeg" data-sponsor-label="Partner 03"><span class="sponsor-logo-placeholder">Masukkan logo partner</span></div>
+                <div class="sponsor-name">Partner 03</div>
+              </article>
+              <article class="sponsor-card">
+                <div class="sponsor-logo-frame" data-sponsor-logo="sponsor 1.jpeg" data-sponsor-label="Partner 04"><span class="sponsor-logo-placeholder">Masukkan logo partner</span></div>
+                <div class="sponsor-name">Partner 04</div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="social">
+      <div class="layout-panel social-panel">
+        <div class="layout-panel-head">
+          <div class="layout-panel-title">MEDIA SOSIAL</div>
+          <div class="layout-panel-sub">Ikuti informasi terbaru dari ISCO SMANSI dan IKA SMANSI</div>
+        </div>
+
+        <div class="social-account-grid">
+          <article class="social-account-card">
+            <h3 class="social-account-title">ISCO SMANSI</h3>
+            <div class="social-link-list">
+              <span class="social-link-placeholder" data-social-platform="Instagram" data-social-url="https://www.instagram.com/isco_smansi?lqvp=bHVmbm1uNjlwNmh1">Instagram — isi tautan akun</span>
+              <span class="social-link-placeholder" data-social-platform="TikTok" data-social-url="https://www.tiktok.com/@isco_smansi?_r=1&_t=ZS-9Bph5xzZc1c">TikTok — isi tautan akun</span>
+            </div>
+          </article>
+
+          <article class="social-account-card">
+            <h3 class="social-account-title">IKA SMANSI</h3>
+            <div class="social-link-list">
+              <span class="social-link-placeholder" data-social-platform="Instagram" data-social-url="https://www.instagram.com/ikasmansi_official?hvrq=MWM3dmE2ejZvOXk3bg==">Instagram — isi tautan akun</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
   </main>
@@ -1761,6 +2291,12 @@
   <footer>
     <div class="container">© 2026 Mohammad Khoirur Rosyidin - Universitas Airlangga</div>
   </footer>
+
+  <div class="music-control" data-audio-src="SEKIAN TERIMA KASIH -  LEALONA&amp;THE JEBLOGS _ LIRIK LAGU.mp3">
+    <button type="button" class="music-toggle" id="musicToggle" aria-label="Putar backsound">♫</button>
+    <span class="music-status" id="musicStatus" aria-live="polite">Putar Audio Backsound.</span>
+    <audio id="backgroundAudio" loop preload="none"></audio>
+  </div>
 
   <div class="layout-lightbox" id="layoutLightbox" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="layout-lightbox-inner">
@@ -1780,17 +2316,17 @@
        ===================================================================== */
     const TEAM_MINDS_DATA = [
       {
-        name: "Ketua IKA",
+        name: "Aditiah Firmansyah",
         role: "(Ketua Ikatan Alumni SMAN 1 Sidayu)",
-        photo: "Maskot Isco.png",
+        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Ketua Pelaksana",
+        name: "Mohammad Khoirur Rosyidin",
         role: "(Ketua Pelaksana ISCO SMANSI 2027)",
-        photo: "Maskot Isco.png",
+        photo: "BPI_038_MOHAMMAD_KHOIRUR_ROSYIDIN_FOTO_3.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -1798,47 +2334,47 @@
       {
         name: "Wakil Ketua Pelaksana",
         role: "(Wakil Ketua Pelaksana ISCO SMANSI 2027)",
-        photo: "Maskot Isco.png",
+        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Bendahara",
+        name: "Aprilia Risqinova",
         role: "(Bendahara ISCO SMANSI 2027)",
-        photo: "Maskot Isco.png",
+        photo: "BPI_039_APRILIA_RIZQINOVA_FOTO_1_IDCARD.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Wakil Bendahara",
+        name: "M. Galeh Ibnu Aprilianto",
         role: "(Wakil Bendahara ISCO SMANSI 2027)",
-        photo: "Maskot Isco.png",
+        photo: "BPI_040_M_GALEH_IBNU_APRILIANTO_FOTO_1.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Sekretaris",
+        name: "Erina Dya Salim",
         role: "(Sekretaris ISCO SMANSI 2027)",
-        photo: "Maskot Isco.png",
+        photo: "BPI_039_ERINA_DYA_SALIM_FOTO_1_IDCARD.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Wakil Sekretaris",
+        name: "Arini Raisya Azzahrah",
         role: "(Wakil Sekretaris ISCO SMANSI 2027)",
-        photo: "Maskot Isco.png",
+        photo: "BPI_040_ARINI_RAISYA_AZZAHRAH_FOTO_1_IDCARD.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Koor Divisi Acara",
+        name: "Mohammad Sholahuddin Al Ayyubi",
         role: "(Koordinator Divisi Acara)",
-        photo: "Maskot Isco.png",
+        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -1846,15 +2382,15 @@
       {
         name: "Koor Divisi Humpub",
         role: "(Koordinator Divisi Humpub)",
-        photo: "Maskot Isco.png",
+        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Koor Divisi Sponsor",
+        name: "Nayla Nahdiyatul Fajriyah",
         role: "(Koordinator Divisi Sponsor)",
-        photo: "Maskot Isco.png",
+        photo: "SPONSOR_039_NAYLA_NAHDIYATUL_FAJRIYAH_FOTO_1_IDCARD.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -1862,7 +2398,7 @@
       {
         name: "Koor Divisi Perkap",
         role: "(Koordinator Divisi Perkap)",
-        photo: "Maskot Isco.png",
+        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -1870,7 +2406,7 @@
       {
         name: "Koor Divisi Kosumsi",
         role: "(Koordinator Divisi Kosumsi)",
-        photo: "Maskot Isco.png",
+        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -1878,19 +2414,32 @@
       {
         name: "Koor Divisi Medvis",
         role: "(Koordinator Divisi Medvis)",
-        photo: "Maskot Isco.png",
+        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Koor Divisi Korlap",
+        name: "Alfa Syahri An Nawiri ",
         role: "(Koordinator Divisi Korlap)",
-        photo: "Maskot Isco.png",
+        photo: "IMG_4784 - Alfa Syahri An Nawiri.jpeg",
         ig: "#",
         x: "#",
         wa: "#"
       }
+    ];
+
+    const ISCO_DOCUMENTATION_DATA = [
+      { title: 'Momen 1', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
+      { title: 'Momen 2', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
+      { title: 'Momen 3', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
+      { title: 'Momen 4', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
+      { title: 'Momen 5', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
+      { title: 'Momen 6', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
+      { title: 'Momen 7', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
+      { title: 'Momen 8', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
+      { title: 'Momen 9', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
+      { title: 'Momen 0', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' }
     ];
 
     const mindsCarousel = document.getElementById('mindsCarousel');
@@ -1906,24 +2455,26 @@
       return { member: TEAM_MINDS_DATA[idx], index: idx };
     }
 
-    function renderMindsCarousel() {
+    function renderMindsCarousel(direction = 1) {
       mindsCarousel.textContent = '';
       const offsets = [-2, -1, 0, 1, 2];
 
-      offsets.forEach((offset) => {
+      offsets.forEach((offset, slotIndex) => {
         const { member, index } = getWrappedMember(offset);
         const isCenter = offset === 0;
         const isEdge = Math.abs(offset) === 2;
 
         const slot = document.createElement('article');
         slot.className = 'mind-slot';
+        slot.style.setProperty('--slide-index', String(slotIndex));
+        slot.style.setProperty('--slide-direction', direction > 0 ? '1' : '-1');
         if (isCenter) slot.classList.add('is-center');
         if (isEdge) slot.classList.add('is-edge');
 
         slot.addEventListener('click', () => {
           if (!isCenter) {
             activeMindIndex = index;
-            renderMindsCarousel();
+            renderMindsCarousel(offset > 0 ? 1 : -1);
           }
         });
 
@@ -2004,12 +2555,12 @@
 
     mindsPrev.addEventListener('click', () => {
       activeMindIndex = (activeMindIndex - 1 + TEAM_MINDS_DATA.length) % TEAM_MINDS_DATA.length;
-      renderMindsCarousel();
+      renderMindsCarousel(-1);
     });
 
     mindsNext.addEventListener('click', () => {
       activeMindIndex = (activeMindIndex + 1) % TEAM_MINDS_DATA.length;
-      renderMindsCarousel();
+      renderMindsCarousel(1);
     });
 
     renderMindsCarousel();
@@ -2043,6 +2594,98 @@
       }
     });
 
+    const documentationCarousel = document.getElementById('documentationCarousel');
+    const documentationTrackFill = document.getElementById('documentationTrackFill');
+    const documentationPrev = document.getElementById('documentationPrev');
+    const documentationNext = document.getElementById('documentationNext');
+    let activeDocumentationIndex = 0;
+
+    function getWrappedDocumentation(offset) {
+      const len = ISCO_DOCUMENTATION_DATA.length;
+      const idx = ((activeDocumentationIndex + offset) % len + len) % len;
+      return { item: ISCO_DOCUMENTATION_DATA[idx], index: idx };
+    }
+
+    function renderDocumentationCarousel(direction = 1) {
+      documentationCarousel.textContent = '';
+      const offsets = [-2, -1, 0, 1, 2];
+
+      offsets.forEach((offset, slotIndex) => {
+        const { item, index } = getWrappedDocumentation(offset);
+        const isCenter = offset === 0;
+        const slot = document.createElement('article');
+        slot.className = 'mind-slot';
+        slot.style.setProperty('--slide-index', String(slotIndex));
+        slot.style.setProperty('--slide-direction', direction > 0 ? '1' : '-1');
+        if (isCenter) slot.classList.add('is-center');
+        if (Math.abs(offset) === 2) slot.classList.add('is-edge');
+
+        slot.addEventListener('click', () => {
+          if (!isCenter) {
+            activeDocumentationIndex = index;
+            renderDocumentationCarousel(offset > 0 ? 1 : -1);
+          }
+        });
+
+        const portrait = document.createElement('div');
+        portrait.className = 'mind-portrait';
+        const photo = item.photo.trim();
+
+        if (photo) {
+          const img = document.createElement('img');
+          img.src = photo;
+          img.alt = `Dokumentasi ISCO ${item.title}`;
+          img.className = 'mind-photo';
+          img.loading = isCenter ? 'eager' : 'lazy';
+          if (isCenter) {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', (e) => {
+              e.stopPropagation();
+              openLightbox(photo, `Dokumentasi ISCO — ${item.title}`);
+            });
+          }
+          portrait.appendChild(img);
+        } else {
+          const placeholder = document.createElement('div');
+          placeholder.className = 'mind-placeholder';
+          const photoLabel = document.createElement('span');
+          photoLabel.textContent = 'FOTO';
+          const title = document.createElement('span');
+          title.textContent = item.title;
+          placeholder.append(photoLabel, title);
+          portrait.appendChild(placeholder);
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'mind-meta';
+        const title = document.createElement('div');
+        title.className = 'mind-name';
+        title.textContent = item.title;
+        meta.appendChild(title);
+        slot.append(portrait, meta);
+        documentationCarousel.appendChild(slot);
+      });
+
+      const total = ISCO_DOCUMENTATION_DATA.length;
+      const thumbWidth = Math.max(16, Math.round(100 / total));
+      const maxLeft = 100 - thumbWidth;
+      const leftPos = total > 1 ? (activeDocumentationIndex / (total - 1)) * maxLeft : 0;
+      documentationTrackFill.style.width = `${thumbWidth}%`;
+      documentationTrackFill.style.left = `${leftPos}%`;
+    }
+
+    documentationPrev.addEventListener('click', () => {
+      activeDocumentationIndex = (activeDocumentationIndex - 1 + ISCO_DOCUMENTATION_DATA.length) % ISCO_DOCUMENTATION_DATA.length;
+      renderDocumentationCarousel(-1);
+    });
+
+    documentationNext.addEventListener('click', () => {
+      activeDocumentationIndex = (activeDocumentationIndex + 1) % ISCO_DOCUMENTATION_DATA.length;
+      renderDocumentationCarousel(1);
+    });
+
+    renderDocumentationCarousel();
+
     const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
     menuToggle.addEventListener('click', () => {
@@ -2058,6 +2701,22 @@
       });
     });
 
+    document.querySelectorAll('.social-link-placeholder[data-social-url]').forEach((placeholder) => {
+      const url = placeholder.dataset.socialUrl.trim();
+      if (!url) return;
+
+      const link = document.createElement('a');
+      link.className = placeholder.className;
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.dataset.socialPlatform = placeholder.dataset.socialPlatform;
+      link.textContent = placeholder.dataset.socialPlatform;
+      const accountName = placeholder.closest('.social-account-card').querySelector('.social-account-title').textContent;
+      link.setAttribute('aria-label', `${placeholder.dataset.socialPlatform} ${accountName}`);
+      placeholder.replaceWith(link);
+    });
+
     document.querySelectorAll('.layout-frame, .info-frame-box, .mascot-frame-box').forEach((frame) => {
       const imgSrc = (frame.dataset.layoutImg || frame.dataset.frameImg || frame.dataset.mascotImg || '').trim();
       const label = (frame.dataset.layoutLabel || frame.dataset.frameLabel || frame.dataset.mascotLabel || 'Pratinjau Frame').trim();
@@ -2070,6 +2729,108 @@
       img.addEventListener('click', () => openLightbox(imgSrc, label));
       frame.appendChild(img);
     });
+
+    function getMapsEmbedUrl(value) {
+      let url;
+      try {
+        url = new URL(value);
+      } catch {
+        return '';
+      }
+
+      const host = url.hostname.toLowerCase();
+      const isGoogleMapsHost = host === 'maps.app.goo.gl' ||
+        host === 'goo.gl' ||
+        host === 'google.com' ||
+        host.endsWith('.google.com') ||
+        host === 'google.co.id' ||
+        host.endsWith('.google.co.id');
+      if (!isGoogleMapsHost) return '';
+
+      if (url.pathname.includes('/maps/embed') || url.searchParams.get('output') === 'embed') {
+        return url.href;
+      }
+
+      let query = url.searchParams.get('query') || url.searchParams.get('q');
+      let zoom = 16;
+      if (!query) {
+        const place = url.pathname.match(/\/maps\/place\/([^/]+)/);
+        if (place) query = decodeURIComponent(place[1].replace(/\+/g, ' '));
+      }
+
+      if (!query) {
+        const coordinates = url.pathname.match(/@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,(\d+(?:\.\d+)?)z)?/);
+        if (coordinates) {
+          query = `${coordinates[1]},${coordinates[2]}`;
+          if (coordinates[3]) zoom = Math.round(Number(coordinates[3]));
+        }
+      }
+
+      if (!query) return '';
+      return `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=${zoom}&output=embed`;
+    }
+
+    const mapFrame = document.querySelector('.map-frame[data-map-embed-url]');
+    const mapEmbedUrl = mapFrame ? mapFrame.dataset.mapEmbedUrl.trim() : '';
+    const mapLinkUrl = mapFrame ? (mapFrame.dataset.mapLink || mapEmbedUrl).trim() : '';
+    if (mapFrame && mapEmbedUrl) {
+      const embedUrl = getMapsEmbedUrl(mapEmbedUrl);
+      mapFrame.replaceChildren();
+      if (embedUrl) {
+        const map = document.createElement('iframe');
+        map.src = embedUrl;
+        map.title = 'Peta lokasi event ISCO SMANSI 2027';
+        map.loading = 'lazy';
+        map.referrerPolicy = 'no-referrer-when-downgrade';
+        map.allowFullscreen = true;
+        mapFrame.appendChild(map);
+      } else {
+        const unavailable = document.createElement('span');
+        unavailable.className = 'map-unavailable';
+        unavailable.textContent = 'Pratinjau tidak tersedia untuk tautan ini. Buka lokasi melalui Google Maps.';
+        mapFrame.appendChild(unavailable);
+      }
+
+      const mapLink = document.createElement('a');
+      mapLink.className = 'map-open-link';
+      mapLink.href = mapLinkUrl;
+      mapLink.target = '_blank';
+      mapLink.rel = 'noopener noreferrer';
+      mapLink.textContent = 'Buka peta di Google Maps ↗';
+      mapFrame.appendChild(mapLink);
+    }
+
+    document.querySelectorAll('.sponsor-logo-frame[data-sponsor-logo]').forEach((frame) => {
+      const logoSrc = frame.dataset.sponsorLogo.trim();
+      if (!logoSrc) return;
+
+      const logo = document.createElement('img');
+      logo.src = logoSrc;
+      logo.alt = frame.dataset.sponsorLabel;
+      frame.textContent = '';
+      frame.appendChild(logo);
+    });
+
+    const revealTargets = document.querySelectorAll(
+      '.hero-stage, .mascot-reveal-panel, .minds-card-shell, .media-panel, .info-frame-card, .layout-panel, .map-frame, .finale-box, .sponsor-group, .social-account-card'
+    );
+
+    if ('IntersectionObserver' in window) {
+      revealTargets.forEach((target) => {
+        target.dataset.reveal = '';
+      });
+      document.body.classList.add('has-reveal');
+
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.14, rootMargin: '0px 0px -24px 0px' });
+
+      revealTargets.forEach((target) => revealObserver.observe(target));
+    }
 
     document.querySelectorAll('.video-screen').forEach((screen) => {
       const video = screen.querySelector('video');
@@ -2122,5 +2883,6 @@
       });
     });
   </script>
+  <script src="backsound.js"></script>
 </body>
 </html>

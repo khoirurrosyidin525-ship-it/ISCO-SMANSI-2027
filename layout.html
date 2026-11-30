@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Layout ISCO SMANSI 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #F7B538;
+      --amber: #DB7C26;
+      --maroon: #47000D;
+      --cream: #FFF8EB;
+      --cream-muted: #F3DEC0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.28) 24%, rgba(71, 0, 13, 0.86) 62%, #003049),
+        repeating-linear-gradient(90deg, #780116 0 48px, #47000D 48px 96px);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -18%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.48;
+      background:
+        radial-gradient(ellipse at 18% 28%, rgba(247, 181, 56, 0.2), transparent 34%),
+        radial-gradient(ellipse at 82% 68%, rgba(0, 164, 189, 0.18), transparent 38%),
+        radial-gradient(ellipse at 52% 92%, rgba(219, 124, 38, 0.14), transparent 34%);
+      animation: aurora-drift 18s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: 360px;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent);
+      backdrop-filter: blur(12px);
+    }
+
+    .container {
+      width: min(100% - 32px, 1120px);
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 5;
+      padding-top: 14px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+      border: 1px solid rgba(247, 181, 56, 0.6);
+      border-radius: 999px;
+      background: rgba(25, 4, 12, 0.88);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(14px);
+      animation: nav-arrive 750ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      text-decoration: none;
+      transition: color 0.25s ease, text-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .brand:hover {
+      color: var(--cream);
+      text-shadow: 0 0 18px rgba(247, 181, 56, 0.65);
+      transform: translateY(-2px) scale(1.025);
+    }
+
+    .back-link {
+      color: var(--cream-muted);
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), text-shadow 0.25s ease;
+    }
+
+    .back-link:hover {
+      color: var(--gold);
+      transform: translateX(-3px);
+      text-shadow: 0 0 14px rgba(247, 181, 56, 0.48);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--cream);
+      outline-offset: 4px;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      padding: 56px 0 72px;
+    }
+
+    .page-heading {
+      margin: 0 auto 34px;
+      max-width: 720px;
+      text-align: center;
+      animation: heading-arrive 850ms 100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 14px;
+      border: 1px solid rgba(247, 181, 56, 0.45);
+      border-radius: 999px;
+      background: rgba(71, 0, 13, 0.78);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background-size: 220% 100%;
+      animation: badge-glimmer 4.5s ease-in-out infinite;
+    }
+
+    h1,
+    h2 {
+      color: var(--gold);
+      font-family: 'Cinzel', serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      text-shadow: 0 0 28px rgba(247, 181, 56, 0.22);
+      animation: title-glow 4s ease-in-out infinite;
+    }
+
+    .page-heading p {
+      margin-top: 12px;
+      color: var(--cream-muted);
+      animation: heading-arrive 850ms 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 24px;
+    }
+
+    .layout-card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 20px;
+      border: 1px solid rgba(247, 181, 56, 0.58);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 50% 0, rgba(247, 181, 56, 0.16), transparent 52%),
+        linear-gradient(145deg, rgba(120, 1, 22, 0.95), rgba(0, 48, 73, 0.96));
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.38), inset 0 0 24px rgba(0, 0, 0, 0.24);
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, box-shadow 0.4s ease;
+      animation: card-enter 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      transform-style: preserve-3d;
+    }
+
+    .layout-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(112deg, transparent 22%, rgba(255, 255, 255, 0.045) 38%, rgba(247, 181, 56, 0.2) 49%, transparent 64%);
+      transform: translateX(-130%);
+    }
+
+    .layout-card:hover::before {
+      animation: card-shine 900ms ease-out;
+    }
+
+    .layout-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .layout-card:nth-child(2) {
+      animation-delay: 180ms;
+    }
+
+    .layout-card:hover {
+      transform: translateY(-9px) scale(1.012) rotateX(1deg);
+      border-color: var(--gold);
+      box-shadow: 0 26px 52px rgba(0, 0, 0, 0.5), 0 0 28px rgba(247, 181, 56, 0.22);
+    }
+
+    .layout-card:active {
+      transform: translateY(-2px) scale(0.995);
+    }
+
+    @keyframes card-enter {
+      from {
+        opacity: 0;
+        translate: 0 28px;
+        scale: 0.96;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    @keyframes nav-arrive {
+      from {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes heading-arrive {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(5px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes aurora-drift {
+      from {
+        transform: translate3d(-2%, -1%, 0) rotate(-2deg) scale(1);
+      }
+      to {
+        transform: translate3d(2%, 1%, 0) rotate(2deg) scale(1.08);
+      }
+    }
+
+    @keyframes badge-glimmer {
+      0%,
+      100% {
+        background-position: 100% 0;
+        box-shadow: 0 0 0 rgba(247, 181, 56, 0);
+      }
+      50% {
+        background-position: 0 0;
+        box-shadow: 0 0 18px rgba(247, 181, 56, 0.16);
+      }
+    }
+
+    @keyframes title-glow {
+      0%,
+      100% {
+        text-shadow: 0 0 18px rgba(247, 181, 56, 0.18);
+      }
+      50% {
+        text-shadow: 0 0 32px rgba(247, 181, 56, 0.46);
+      }
+    }
+
+    @keyframes card-shine {
+      to {
+        transform: translateX(130%);
+      }
+    }
+
+    .layout-card h2 {
+      font-size: 1.12rem;
+      text-align: center;
+      text-shadow: 0 0 18px rgba(247, 181, 56, 0.18);
+      transition: color 0.3s ease, text-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .layout-card:hover h2 {
+      color: var(--cream);
+      text-shadow: 0 0 18px rgba(247, 181, 56, 0.58);
+      transform: translateY(-2px);
+    }
+
+    .layout-image-link {
+      display: grid;
+      position: relative;
+      height: clamp(300px, 34vw, 430px);
+      place-items: center;
+      padding: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(247, 181, 56, 0.48);
+      border-radius: 12px;
+      background: rgba(255, 248, 235, 0.96);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+
+    .layout-image-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(112deg, transparent 30%, rgba(255, 255, 255, 0.3) 48%, transparent 66%);
+      transform: translateX(-130%);
+    }
+
+    .layout-image-link img {
+      display: block;
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.4s ease;
+    }
+
+    .layout-image-link:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: var(--gold);
+      box-shadow: 0 14px 30px rgba(71, 0, 13, 0.25), 0 0 22px rgba(247, 181, 56, 0.2);
+    }
+
+    .layout-image-link:hover::after {
+      animation: card-shine 850ms ease-out;
+    }
+
+    .layout-image-link:hover img {
+      transform: scale(1.045) rotate(-0.25deg);
+      filter: saturate(1.06);
+    }
+
+    .layout-image-link:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .layout-card p {
+      color: var(--cream-muted);
+      font-size: 0.86rem;
+      text-align: center;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .layout-card:hover p {
+      color: var(--cream);
+      transform: translateY(-1px);
+    }
+
+    .music-control {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 32px);
+      padding: 9px 14px 9px 9px;
+      border: 1px solid rgba(247, 181, 56, 0.55);
+      border-radius: 999px;
+      background: rgba(8, 12, 24, 0.88);
+      color: var(--cream-muted);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      animation: control-arrive 800ms 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .music-toggle {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--amber));
+      color: var(--maroon);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, filter 0.3s ease;
+    }
+
+    .music-toggle:hover {
+      transform: rotate(-12deg) scale(1.12);
+      box-shadow: 0 0 22px rgba(247, 181, 56, 0.58);
+      filter: brightness(1.08);
+    }
+
+    .music-toggle:active {
+      transform: rotate(12deg) scale(0.92);
+    }
+
+    .music-toggle[aria-label="Jeda backsound"] {
+      animation: music-pulse 1.8s ease-in-out infinite;
+    }
+
+    .music-status {
+      max-width: 190px;
+      font-size: 0.72rem;
+      line-height: 1.3;
+      transition: color 0.25s ease;
+    }
+
+    .music-control:hover .music-status {
+      color: var(--cream);
+    }
+
+    @keyframes control-arrive {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes music-pulse {
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(247, 181, 56, 0.34);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(247, 181, 56, 0);
+      }
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 0 0 32px;
+      color: var(--cream-muted);
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 760px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .layout-image-link {
+        height: clamp(230px, 70vw, 380px);
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        top: 8px;
+        padding-top: 8px;
+      }
+
+      .nav {
+        padding: 10px 14px;
+      }
+
+      main {
+        padding-top: 40px;
+      }
+
+      .layout-card {
+        padding: 14px;
+      }
+
+      .music-control {
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav class="nav" aria-label="Navigasi layout">
+      <a class="brand" href="index.html">ISCO SMANSI 2027</a>
+      <a class="back-link" href="index.html">← Kembali ke beranda</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-heading">
+      <span class="eyebrow">Denah Kegiatan</span>
+      <h1>Layout ISCO SMANSI 2027</h1>
+      <p>Denah tata letak area kegiatan ISCO SMANSI 2027.</p>
+    </div>
+
+    <section class="layout-grid" aria-label="Denah layout ISCO SMANSI">
+      <article class="layout-card">
+        <h2>Layout Display Booth</h2>
+        <a class="layout-image-link" href="layout aula.png" target="_blank" rel="noopener noreferrer" aria-label="Buka Layout Display Booth ukuran penuh">
+          <img src="layout aula.png" alt="Layout Display Booth ISCO SMANSI 2027">
+        </a>
+        <p>Denah penempatan display booth di area aula.</p>
+      </article>
+
+      <article class="layout-card">
+        <h2>Layout Kelas</h2>
+        <a class="layout-image-link" href="Layout Kelas.png" target="_blank" rel="noopener noreferrer" aria-label="Buka Layout Kelas ukuran penuh">
+          <img src="Layout Kelas.png" alt="Layout Kelas ISCO SMANSI 2027">
+        </a>
+        <p>Denah penempatan ruang kelas sosialisasi jurusan.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container">© 2026 Mohammad Khoirur Rosyidin - Universitas Airlangga</footer>
+  <div class="music-control" data-audio-src="SEKIAN TERIMA KASIH -  LEALONA&amp;THE JEBLOGS _ LIRIK LAGU.mp3">
+    <button type="button" class="music-toggle" id="musicToggle" aria-label="Putar backsound">♫</button>
+    <span class="music-status" id="musicStatus" aria-live="polite">Putar Audio Backsound.</span>
+    <audio id="backgroundAudio" loop preload="none"></audio>
+  </div>
+  <script src="backsound.js"></script>
+</body>
+</html>
