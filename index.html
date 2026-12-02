@@ -697,17 +697,17 @@
       object-position: center 32%;
       display: block;
       filter: none;
-      transform: scale(1.08);
-      transition: transform 0.3s ease;
+      image-rendering: auto;
+      backface-visibility: hidden;
+      transition: opacity 0.25s ease, filter 0.25s ease;
     }
 
     .mind-slot.is-center .mind-photo {
       filter: none;
-      transform: scale(1.1);
     }
 
     .mind-slot:hover .mind-photo {
-      transform: scale(1.14);
+      filter: contrast(1.02) saturate(1.03);
     }
 
     .mind-placeholder {
@@ -1588,6 +1588,7 @@
       text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
     }
 
+
     footer {
       position: relative;
       z-index: 1;
@@ -1970,6 +1971,7 @@
         font-size: 0.85rem;
       }
 
+
       footer {
         font-size: 0.76rem;
         padding: 18px 0 32px;
@@ -2292,10 +2294,10 @@
     <div class="container">© 2026 Mohammad Khoirur Rosyidin - Universitas Airlangga</div>
   </footer>
 
-  <div class="music-control" data-audio-src="SEKIAN TERIMA KASIH -  LEALONA&amp;THE JEBLOGS _ LIRIK LAGU.mp3">
+  <div class="music-control" data-audio-src="backsound.mp3">
     <button type="button" class="music-toggle" id="musicToggle" aria-label="Putar backsound">♫</button>
     <span class="music-status" id="musicStatus" aria-live="polite">Putar Audio Backsound.</span>
-    <audio id="backgroundAudio" loop preload="none"></audio>
+    <audio id="backgroundAudio" loop preload="metadata"></audio>
   </div>
 
   <div class="layout-lightbox" id="layoutLightbox" role="dialog" aria-modal="true" aria-hidden="true">
@@ -2316,9 +2318,9 @@
        ===================================================================== */
     const TEAM_MINDS_DATA = [
       {
-        name: "Aditiah Firmansyah",
+        name: "Aditiyah Firmansyah",
         role: "(Ketua Ikatan Alumni SMAN 1 Sidayu)",
-        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
+        photo: "assets/team/Aditiyah Firmansyah.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -2326,23 +2328,23 @@
       {
         name: "Mohammad Khoirur Rosyidin",
         role: "(Ketua Pelaksana ISCO SMANSI 2027)",
-        photo: "BPI_038_MOHAMMAD_KHOIRUR_ROSYIDIN_FOTO_3.jpg",
+        photo: "assets/team/BPI_038_MOHAMMAD_KHOIRUR_ROSYIDIN_FOTO_3.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Wakil Ketua Pelaksana",
+        name: "M. Rayndra Arwani",
         role: "(Wakil Ketua Pelaksana ISCO SMANSI 2027)",
-        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
+        photo: "assets/team/20261121_114214 - fufufafak.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Aprilia Risqinova",
+        name: "Aprilia Rizqinova",
         role: "(Bendahara ISCO SMANSI 2027)",
-        photo: "BPI_039_APRILIA_RIZQINOVA_FOTO_1_IDCARD.jpg",
+        photo: "assets/team/BPI_039_APRILIA_RIZQINOVA_FOTO_1_IDCARD.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -2350,7 +2352,7 @@
       {
         name: "M. Galeh Ibnu Aprilianto",
         role: "(Wakil Bendahara ISCO SMANSI 2027)",
-        photo: "BPI_040_M_GALEH_IBNU_APRILIANTO_FOTO_1.jpg",
+        photo: "assets/team/BPI_040_M_GALEH_IBNU_APRILIANTO_FOTO_1.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -2358,7 +2360,7 @@
       {
         name: "Erina Dya Salim",
         role: "(Sekretaris ISCO SMANSI 2027)",
-        photo: "BPI_039_ERINA_DYA_SALIM_FOTO_1_IDCARD.jpg",
+        photo: "assets/team/BPI_039_ERINA_DYA_SALIM_FOTO_1_IDCARD.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -2366,7 +2368,7 @@
       {
         name: "Arini Raisya Azzahrah",
         role: "(Wakil Sekretaris ISCO SMANSI 2027)",
-        photo: "BPI_040_ARINI_RAISYA_AZZAHRAH_FOTO_1_IDCARD.jpg",
+        photo: "assets/team/BPI_040_ARINI_RAISYA_AZZAHRAH_FOTO_1_IDCARD.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -2374,15 +2376,15 @@
       {
         name: "Mohammad Sholahuddin Al Ayyubi",
         role: "(Koordinator Divisi Acara)",
-        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
+        photo: "assets/team/20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Koor Divisi Humpub",
+        name: "Ghefira Nur Fauziyah",
         role: "(Koordinator Divisi Humpub)",
-        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
+        photo: "assets/team/1 - GHEFIRA NUR.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -2390,39 +2392,39 @@
       {
         name: "Nayla Nahdiyatul Fajriyah",
         role: "(Koordinator Divisi Sponsor)",
-        photo: "SPONSOR_039_NAYLA_NAHDIYATUL_FAJRIYAH_FOTO_1_IDCARD.jpg",
+        photo: "assets/team/SPONSOR_039_NAYLA_NAHDIYATUL_FAJRIYAH_FOTO_1_IDCARD.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Koor Divisi Perkap",
+        name: "Rafif Aidan Prayata",
         role: "(Koordinator Divisi Perkap)",
-        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
+        photo: "assets/team/PERKAP_039_RAFIF_AIDAN_PRAYATA_FOTO_1_IDCARD.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Koor Divisi Kosumsi",
+        name: "Lutviasari Windy Ramadhani",
         role: "(Koordinator Divisi Kosumsi)",
-        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
+        photo: "assets/team/KONSUM_039_LUTVIASARI_WINDY_RAMADHANI_FOTO_3.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Koor Divisi Medvis",
+        name: "M. Zakky Firmansyah",
         role: "(Koordinator Divisi Medvis)",
-        photo: "20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg",
+        photo: "assets/team/MEDVIS_039_M_ZAKKY_FIRMANSYAH_FOTO_1.jpg",
         ig: "#",
         x: "#",
         wa: "#"
       },
       {
-        name: "Alfa Syahri An Nawiri ",
+        name: "M. Alfa Syahri An Nawiri",
         role: "(Koordinator Divisi Korlap)",
-        photo: "IMG_4784 - Alfa Syahri An Nawiri.jpeg",
+        photo: "assets/team/KORLAP_039_M_ALFA_SYAHRI_AN_NAWIRI_FOTO_1_IDCARD.jpg",
         ig: "#",
         x: "#",
         wa: "#"
@@ -2430,16 +2432,16 @@
     ];
 
     const ISCO_DOCUMENTATION_DATA = [
-      { title: 'Momen 1', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
-      { title: 'Momen 2', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
-      { title: 'Momen 3', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
-      { title: 'Momen 4', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
-      { title: 'Momen 5', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
-      { title: 'Momen 6', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
-      { title: 'Momen 7', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
-      { title: 'Momen 8', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
-      { title: 'Momen 9', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' },
-      { title: 'Momen 0', photo: '20261121_113807 - Mohammad Sholahuddin Al Ayyubi.jpg' }
+      { title: 'Momen 1', photo: 'momen 1.JPG' },
+      { title: 'Momen 2', photo: 'momen 2.jpeg' },
+      { title: 'Momen 3', photo: 'momen 3.jpg' },
+      { title: 'Momen 4', photo: 'momen 4.jpeg' },
+      { title: 'Momen 5', photo: 'momen 5.jpeg' },
+      { title: 'Momen 6', photo: 'momen 6.jpeg' },
+      { title: 'Momen 7', photo: 'momen 7.jpeg' },
+      { title: 'Momen 8', photo: 'momen 8.JPG' },
+      { title: 'Momen 9', photo: 'momen 9.jpeg' },
+      { title: 'Momen 10', photo: 'momen 10.jpeg' }
     ];
 
     const mindsCarousel = document.getElementById('mindsCarousel');
@@ -2486,6 +2488,8 @@
           img.src = member.photo.trim();
           img.alt = member.name;
           img.className = 'mind-photo';
+          img.loading = isCenter ? 'eager' : 'lazy';
+          img.decoding = 'async';
           if (isCenter) {
             img.style.cursor = 'zoom-in';
             img.addEventListener('click', (e) => {

@@ -5,9 +5,10 @@
   const musicToggle = document.getElementById('musicToggle');
   const musicStatus = document.getElementById('musicStatus');
   const backgroundAudio = document.getElementById('backgroundAudio');
-  const audioSource = musicControl.dataset.audioSrc.trim();
+  const audioSource = encodeURI(musicControl.dataset.audioSrc.trim());
   const storageKey = 'isco-smansi-backsound';
   let resumeTime = 0;
+  let hasStartedAfterGesture = false;
 
   function updateControl(isPlaying, statusText) {
     musicToggle.textContent = isPlaying ? 'Ⅱ' : '♫';
@@ -71,6 +72,13 @@
   backgroundAudio.addEventListener('error', () => {
     updateControl(false, 'File backsound tidak ditemukan. Periksa data-audio-src.');
   });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (event.target.closest('#musicToggle')) return;
+    if (!audioSource || hasStartedAfterGesture || !backgroundAudio.paused) return;
+    hasStartedAfterGesture = true;
+    startPlayback(resumeTime);
+  }, { once: true });
 
   window.addEventListener('pagehide', () => {
     saveState(!backgroundAudio.paused);
