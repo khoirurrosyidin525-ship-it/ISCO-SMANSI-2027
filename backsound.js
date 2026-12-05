@@ -11,6 +11,7 @@
   let hasStartedAfterGesture = false;
 
   function updateControl(isPlaying, statusText) {
+    musicControl.classList.toggle('is-playing', Boolean(isPlaying));
     musicToggle.textContent = isPlaying ? 'Ⅱ' : '♫';
     musicToggle.setAttribute('aria-label', isPlaying ? 'Jeda backsound' : 'Putar backsound');
     musicStatus.textContent = statusText;
