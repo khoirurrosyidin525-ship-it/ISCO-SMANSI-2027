@@ -711,90 +711,11 @@
       object-fit: cover;
       object-position: top center;
       display: block;
-      transform: translate(var(--photo-pan-x, 0%), var(--photo-pan-y, 0%)) scale(var(--photo-scale, 1));
       transition: transform 0.4s ease;
     }
 
     .mind-slot.is-center:hover .mind-photo {
-      transform: translate(var(--photo-pan-x, 0%), var(--photo-pan-y, 0%)) scale(var(--photo-scale, 1.04));
-    }
-
-    .mind-slot.is-center .mind-photo {
-      cursor: zoom-in;
-    }
-
-    .mind-crop-admin {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px 14px;
-      margin-top: 10px;
-      padding: 12px;
-      border: 1px solid rgba(247, 181, 56, 0.48);
-      border-radius: 12px;
-      background: rgba(25, 4, 12, 0.84);
-      color: var(--cream-muted);
-      font-size: 0.76rem;
-    }
-
-    .mind-crop-instructions,
-    .mind-crop-status {
-      flex-basis: 100%;
-      margin: 0;
-      text-align: center;
-    }
-
-    .mind-crop-pad {
-      display: grid;
-      grid-template: repeat(2, 34px) / repeat(3, 34px);
-      gap: 4px;
-    }
-
-    .mind-crop-pad button,
-    .mind-crop-zoom button,
-    .mind-crop-reset,
-    .mind-crop-export {
-      border: 1px solid rgba(247, 181, 56, 0.7);
-      border-radius: 9px;
-      background: rgba(71, 0, 13, 0.92);
-      color: var(--gold);
-      font: inherit;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .mind-crop-pad button {
-      font-size: 1rem;
-    }
-
-    .mind-crop-pad [data-pan="up"] { grid-area: 1 / 2; }
-    .mind-crop-pad [data-pan="left"] { grid-area: 2 / 1; }
-    .mind-crop-pad [data-pan="down"] { grid-area: 2 / 2; }
-    .mind-crop-pad [data-pan="right"] { grid-area: 2 / 3; }
-
-    .mind-crop-zoom {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mind-crop-zoom button,
-    .mind-crop-reset,
-    .mind-crop-export {
-      min-width: 34px;
-      min-height: 34px;
-      padding: 5px 10px;
-    }
-
-    .mind-crop-zoom output {
-      min-width: 3.5em;
-      color: var(--gold);
-      text-align: center;
-    }
-
-    .mind-crop-status {
-      min-height: 1.3em;
+      transform: scale(1.04);
     }
 
     .mind-placeholder {
@@ -1865,7 +1786,6 @@
 
       section {
         padding: 24px 0;
-        scroll-margin-top: 72px;
       }
 
       .mascot-reveal-panel {
@@ -1910,12 +1830,6 @@
 
       .mind-slot.is-center .mind-portrait {
         aspect-ratio: 4 / 4.8;
-      }
-
-      #mindsCarousel .mind-photo {
-        object-position: var(--mobile-photo-position, center bottom);
-        transform: translate(var(--photo-pan-x, 0%), var(--photo-pan-y, 0%)) scale(var(--photo-scale, var(--mobile-photo-scale, 1)));
-        transform-origin: var(--mobile-photo-origin, center center);
       }
 
       .minds-footer {
@@ -2370,7 +2284,6 @@
     </div>
   </div>
 
-  <script src="team-photo-crops.js"></script>
   <script>
     document.querySelectorAll('.marquee-lights .bulb').forEach((bulb, idx) => {
       bulb.style.setProperty('--bulb-i', String(idx));
@@ -2475,8 +2388,6 @@
         name: "Aprilia Rizqinova",
         role: "(Bendahara ISCO SMANSI 2027)",
         photo: "assets/team/BPI_039_APRILIA_RIZQINOVA_FOTO_1_IDCARD.jpg",
-        mobilePhotoPosition: "center 25%",
-        mobilePhotoScale: 1.04,
         ig: "#",
         x: "#",
         wa: "#"
@@ -2493,8 +2404,6 @@
         name: "Erina Dya Salim",
         role: "(Sekretaris ISCO SMANSI 2027)",
         photo: "assets/team/BPI_039_ERINA_DYA_SALIM_FOTO_1_IDCARD.jpg",
-        mobilePhotoPosition: "center center",
-        mobilePhotoScale: 1.18,
         ig: "#",
         x: "#",
         wa: "#"
@@ -2503,9 +2412,6 @@
         name: "Arini Raisya Azzahrah",
         role: "(Wakil Sekretaris ISCO SMANSI 2027)",
         photo: "assets/team/BPI_040_ARINI_RAISYA_AZZAHRAH_FOTO_1_IDCARD.jpg",
-        mobilePhotoPosition: "center 45%",
-        mobilePhotoScale: 1.34,
-        mobilePhotoOrigin: "center 30%",
         ig: "#",
         x: "#",
         wa: "#"
@@ -2530,8 +2436,6 @@
         name: "Nayla Nahdiyatul Fajriyah",
         role: "(Koordinator Divisi Sponsor)",
         photo: "assets/team/SPONSOR_039_NAYLA_NAHDIYATUL_FAJRIYAH_FOTO_1_IDCARD.jpg",
-        mobilePhotoPosition: "center center",
-        mobilePhotoScale: 1.1,
         ig: "#",
         x: "#",
         wa: "#"
@@ -2540,8 +2444,6 @@
         name: "Rafif Aidan Prayata",
         role: "(Koordinator Divisi Perkap)",
         photo: "assets/team/PERKAP_039_RAFIF_AIDAN_PRAYATA_FOTO_1_IDCARD.jpg",
-        mobilePhotoPosition: "center center",
-        mobilePhotoScale: 1.1,
         ig: "#",
         x: "#",
         wa: "#"
@@ -2550,8 +2452,6 @@
         name: "Lutviasari Windy Ramadhani",
         role: "(Koordinator Divisi Kosumsi)",
         photo: "assets/team/KONSUM_039_LUTVIASARI_WINDY_RAMADHANI_FOTO_3.jpg",
-        mobilePhotoPosition: "center center",
-        mobilePhotoScale: 1.1,
         ig: "#",
         x: "#",
         wa: "#"
@@ -2560,8 +2460,6 @@
         name: "M. Zakky Firmansyah",
         role: "(Koordinator Divisi Medvis)",
         photo: "assets/team/MEDVIS_039_M_ZAKKY_FIRMANSYAH_FOTO_1.jpg",
-        mobilePhotoPosition: "center center",
-        mobilePhotoScale: 1.1,
         ig: "#",
         x: "#",
         wa: "#"
@@ -2593,246 +2491,6 @@
     const mindsTrackFill = document.getElementById('mindsTrackFill');
     const mindsPrev = document.getElementById('mindsPrev');
     const mindsNext = document.getElementById('mindsNext');
-
-    const teamCropEditorEnabled = new URLSearchParams(window.location.search).get('cropEditor') === '1';
-    const teamPhotoCropStorageKey = 'isco-smansi-team-photo-crops';
-
-    function readTeamPhotoCrops() {
-      try {
-        const saved = window.localStorage.getItem(teamPhotoCropStorageKey);
-        const parsed = saved ? JSON.parse(saved) : {};
-        return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
-      } catch (error) {
-        console.error('Tidak dapat membaca pengaturan crop foto tim dari browser.', error);
-        return {};
-      }
-    }
-
-    const localTeamPhotoCropOverrides = readTeamPhotoCrops();
-    const publishedTeamPhotoCrops = window.ISCO_TEAM_PHOTO_CROPS || {};
-    const teamPhotoCrops = Object.assign({}, publishedTeamPhotoCrops, localTeamPhotoCropOverrides);
-
-    function clampTeamCropValue(value, min, max) {
-      return Math.min(max, Math.max(min, value));
-    }
-
-    function getDefaultTeamPhotoCrop(member) {
-      const isMobile = window.matchMedia('(max-width: 600px)').matches;
-      return {
-        x: 0,
-        y: 0,
-        scale: isMobile && member.mobilePhotoScale ? Number(member.mobilePhotoScale) : 1
-      };
-    }
-
-    function getInitialTeamPhotoCrop(member) {
-      const saved = teamPhotoCrops[member.name];
-      if (!saved || typeof saved !== 'object') return getDefaultTeamPhotoCrop(member);
-
-      const defaults = getDefaultTeamPhotoCrop(member);
-      const scale = Number(saved.scale);
-      const x = Number(saved.x);
-      const y = Number(saved.y);
-      const crop = {
-        x: Number.isFinite(x) ? x : 0,
-        y: Number.isFinite(y) ? y : 0,
-        scale: Number.isFinite(scale) ? clampTeamCropValue(scale, 1, 2.4) : defaults.scale
-      };
-      const bounds = getTeamPhotoPanBounds(member, crop.scale);
-      crop.x = clampTeamCropValue(crop.x, bounds.left, bounds.right);
-      crop.y = clampTeamCropValue(crop.y, bounds.up, bounds.down);
-      return crop;
-    }
-
-    function getTeamPhotoPanBounds(member, scale) {
-      const useMobileOrigin = window.matchMedia('(max-width: 600px)').matches;
-      const originParts = (useMobileOrigin && member.mobilePhotoOrigin ? member.mobilePhotoOrigin : 'center center').split(/\s+/);
-      const toPercentage = (value) => {
-        if (value === 'left' || value === 'top') return 0;
-        if (value === 'right' || value === 'bottom') return 100;
-        const parsed = Number.parseFloat(value);
-        return Number.isFinite(parsed) ? clampTeamCropValue(parsed, 0, 100) : 50;
-      };
-      const originX = toPercentage(originParts[0] || 'center');
-      const originY = toPercentage(originParts[1] || originParts[0] || 'center');
-      const extraScale = Math.max(0, scale - 1);
-      return {
-        left: -(100 - originX) * extraScale,
-        right: originX * extraScale,
-        up: -(100 - originY) * extraScale,
-        down: originY * extraScale
-      };
-    }
-
-    function applyTeamPhotoCrop(img, crop) {
-      img.style.setProperty('--photo-pan-x', `${crop.x}%`);
-      img.style.setProperty('--photo-pan-y', `${crop.y}%`);
-      img.style.setProperty('--photo-scale', String(crop.scale));
-    }
-
-    function saveTeamPhotoCrops() {
-      try {
-        window.localStorage.setItem(teamPhotoCropStorageKey, JSON.stringify(localTeamPhotoCropOverrides));
-        return true;
-      } catch (error) {
-        console.error('Tidak dapat menyimpan pengaturan crop foto tim di browser.', error);
-        return false;
-      }
-    }
-
-    function downloadTeamPhotoCropConfig() {
-      const exportCrops = {};
-      Object.keys(teamPhotoCrops).sort().forEach((name) => {
-        const member = TEAM_MINDS_DATA.find((item) => item.name === name);
-        const crop = teamPhotoCrops[name];
-        if (!member || !crop || typeof crop !== 'object') return;
-
-        const scale = Number(crop.scale);
-        const x = Number(crop.x);
-        const y = Number(crop.y);
-        if (!Number.isFinite(scale) || !Number.isFinite(x) || !Number.isFinite(y)) return;
-
-        const safeScale = clampTeamCropValue(scale, 1, 2.4);
-        const bounds = getTeamPhotoPanBounds(member, safeScale);
-        exportCrops[name] = {
-          x: clampTeamCropValue(x, bounds.left, bounds.right),
-          y: clampTeamCropValue(y, bounds.up, bounds.down),
-          scale: safeScale
-        };
-      });
-
-      const contents = `window.ISCO_TEAM_PHOTO_CROPS = ${JSON.stringify(exportCrops, null, 2)};\n`;
-      const downloadUrl = URL.createObjectURL(new Blob([contents], { type: 'text/javascript' }));
-      const link = document.createElement('a');
-      link.href = downloadUrl;
-      link.download = 'team-photo-crops.js';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
-    }
-
-    function createTeamPhotoCropTools(member, img) {
-      let crop = getInitialTeamPhotoCrop(member);
-      const tools = document.createElement('div');
-      tools.className = 'mind-crop-admin';
-      tools.addEventListener('click', (event) => event.stopPropagation());
-
-      const instructions = document.createElement('p');
-      instructions.className = 'mind-crop-instructions';
-      instructions.textContent = 'Atur dengan panah dan zoom. Untuk menerbitkan hasilnya, unduh file crop lalu commit ke GitHub.';
-
-      const pad = document.createElement('div');
-      pad.className = 'mind-crop-pad';
-      const directions = [
-        { direction: 'up', label: 'Geser foto ke atas', symbol: '↑', x: 0, y: -3 },
-        { direction: 'left', label: 'Geser foto ke kiri', symbol: '←', x: -3, y: 0 },
-        { direction: 'down', label: 'Geser foto ke bawah', symbol: '↓', x: 0, y: 3 },
-        { direction: 'right', label: 'Geser foto ke kanan', symbol: '→', x: 3, y: 0 }
-      ];
-
-      const zoom = document.createElement('div');
-      zoom.className = 'mind-crop-zoom';
-      const zoomOut = document.createElement('button');
-      zoomOut.type = 'button';
-      zoomOut.textContent = '−';
-      zoomOut.setAttribute('aria-label', 'Zoom out foto');
-      const zoomValue = document.createElement('output');
-      zoomValue.setAttribute('aria-live', 'polite');
-      const zoomIn = document.createElement('button');
-      zoomIn.type = 'button';
-      zoomIn.textContent = '+';
-      zoomIn.setAttribute('aria-label', 'Zoom in foto');
-      zoom.append(zoomOut, zoomValue, zoomIn);
-
-      const reset = document.createElement('button');
-      reset.type = 'button';
-      reset.className = 'mind-crop-reset';
-      reset.textContent = 'Reset';
-      reset.setAttribute('aria-label', `Reset crop foto ${member.name}`);
-
-      const exportButton = document.createElement('button');
-      exportButton.type = 'button';
-      exportButton.className = 'mind-crop-export';
-      exportButton.textContent = 'Unduh untuk Publik';
-      exportButton.setAttribute('aria-label', 'Unduh pengaturan crop untuk situs publik');
-
-      const status = document.createElement('p');
-      status.className = 'mind-crop-status';
-      status.setAttribute('role', 'status');
-      status.textContent = 'Perubahan tersimpan di browser ini. Unduh file setelah crop selesai.';
-
-      function updateCrop(message) {
-        const bounds = getTeamPhotoPanBounds(member, crop.scale);
-        crop.x = clampTeamCropValue(crop.x, bounds.left, bounds.right);
-        crop.y = clampTeamCropValue(crop.y, bounds.up, bounds.down);
-        applyTeamPhotoCrop(img, crop);
-        teamPhotoCrops[member.name] = crop;
-        localTeamPhotoCropOverrides[member.name] = crop;
-        zoomValue.textContent = `${Math.round(crop.scale * 100)}%`;
-        status.textContent = saveTeamPhotoCrops()
-          ? message
-          : 'Tidak dapat menyimpan perubahan di browser ini.';
-      }
-
-      directions.forEach(({ direction, label, symbol, x, y }) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.dataset.pan = direction;
-        button.textContent = symbol;
-        button.setAttribute('aria-label', label);
-        button.addEventListener('click', () => {
-          const bounds = getTeamPhotoPanBounds(member, crop.scale);
-          const nextX = clampTeamCropValue(crop.x + x, bounds.left, bounds.right);
-          const nextY = clampTeamCropValue(crop.y + y, bounds.up, bounds.down);
-          if (nextX === crop.x && nextY === crop.y) {
-            status.textContent = crop.scale <= 1
-              ? 'Zoom in dahulu agar foto dapat digeser.'
-              : 'Posisi foto sudah mencapai batas crop.';
-            return;
-          }
-          crop.x = nextX;
-          crop.y = nextY;
-          updateCrop('Posisi foto tersimpan di browser ini.');
-        });
-        pad.appendChild(button);
-      });
-
-      zoomOut.addEventListener('click', () => {
-        crop.scale = clampTeamCropValue(crop.scale - 0.1, 1, 2.4);
-        updateCrop('Zoom foto tersimpan di browser ini.');
-      });
-      zoomIn.addEventListener('click', () => {
-        crop.scale = clampTeamCropValue(crop.scale + 0.1, 1, 2.4);
-        updateCrop('Zoom foto tersimpan di browser ini.');
-      });
-      reset.addEventListener('click', () => {
-        teamPhotoCrops[member.name] = null;
-        localTeamPhotoCropOverrides[member.name] = null;
-        crop = getDefaultTeamPhotoCrop(member);
-        img.style.removeProperty('--photo-pan-x');
-        img.style.removeProperty('--photo-pan-y');
-        img.style.removeProperty('--photo-scale');
-        zoomValue.textContent = `${Math.round(crop.scale * 100)}%`;
-        status.textContent = saveTeamPhotoCrops()
-          ? 'Crop kembali ke pengaturan awal.'
-          : 'Tidak dapat menyimpan perubahan di browser ini.';
-      });
-
-      exportButton.addEventListener('click', () => {
-        try {
-          downloadTeamPhotoCropConfig();
-          status.textContent = 'File team-photo-crops.js diunduh. Ganti file itu di GitHub lalu commit ke main untuk menerbitkan.';
-        } catch (error) {
-          console.error('Tidak dapat membuat file pengaturan crop untuk situs publik.', error);
-          status.textContent = 'Gagal membuat file. Coba unduh lagi dari browser ini.';
-        }
-      });
-
-      zoomValue.textContent = `${Math.round(crop.scale * 100)}%`;
-      tools.append(instructions, pad, zoom, reset, exportButton, status);
-      return tools;
-    }
 
     let activeMindIndex = 0;
 
@@ -2867,7 +2525,6 @@
 
         const portrait = document.createElement('div');
         portrait.className = 'mind-portrait';
-        let cropTools = null;
 
         if (member.photo && member.photo.trim() !== '') {
           const img = document.createElement('img');
@@ -2876,27 +2533,12 @@
           img.className = 'mind-photo';
           img.loading = isCenter ? 'eager' : 'lazy';
           img.decoding = 'async';
-          if (member.mobilePhotoPosition) {
-            img.style.setProperty('--mobile-photo-position', member.mobilePhotoPosition);
-          }
-          if (member.mobilePhotoScale) {
-            img.style.setProperty('--mobile-photo-scale', String(member.mobilePhotoScale));
-          }
-          if (member.mobilePhotoOrigin) {
-            img.style.setProperty('--mobile-photo-origin', member.mobilePhotoOrigin);
-          }
-          if (Object.prototype.hasOwnProperty.call(teamPhotoCrops, member.name)) {
-            applyTeamPhotoCrop(img, getInitialTeamPhotoCrop(member));
-          }
           if (isCenter) {
             img.style.cursor = 'zoom-in';
             img.addEventListener('click', (e) => {
               e.stopPropagation();
               openLightbox(member.photo.trim(), `${member.name} ${member.role}`);
             });
-          }
-          if (teamCropEditorEnabled && isCenter) {
-            cropTools = createTeamPhotoCropTools(member, img);
           }
           portrait.appendChild(img);
         } else {
@@ -2946,9 +2588,7 @@
         roleEl.textContent = member.role;
 
         meta.append(nameEl, roleEl);
-        slot.appendChild(portrait);
-        if (cropTools) slot.appendChild(cropTools);
-        slot.appendChild(meta);
+        slot.append(portrait, meta);
         mindsCarousel.appendChild(slot);
       });
 
