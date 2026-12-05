@@ -1,0 +1,1 @@
+window.ISCO_TEAM_PHOTO_CROPS = {};
